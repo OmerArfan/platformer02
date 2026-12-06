@@ -12,11 +12,13 @@ from cleobo.levels import launcher
 from cleobo.data.achievements import check_achievements
 
 class TransitionManager:
-    def __init__(self, screen, left_image, right_image, speed=65):
+    def __init__(self, screen, left_image, right_image, speed=105, acc=0.8848):
         self.screen = screen
         self.left_image = left_image
         self.right_image = right_image
+        self.init_speed = speed # Initial speed
         self.speed = speed
+        self.acc = acc # Acceleration/decelartion to smooth out animation
         self.active = False
         self.phase = 0  # 0: slide-in, 1: hold, 2: slide-out
         self.left_x = -left_image.get_width()  # Start off-screen left
@@ -29,6 +31,7 @@ class TransitionManager:
         self.load_error = None
 
     def start(self, target_page):
+        self.speed = self.init_speed
         self.active = True
         self.phase = 0
         self.left_x = -self.left_image.get_width()
@@ -53,11 +56,15 @@ class TransitionManager:
 
         if self.phase == 0:  # Slide-in phase
             # Move left image from left toward center
+            self.speed *= self.acc
+            if self.speed < 0.75:
+                self.speed = 0.75
             self.left_x += self.speed
             # Move right image from right toward center
             self.right_x -= self.speed
             
             # Check if they've met in the middle
+            print(self.speed)
             mid_point = manage_data.SCREEN_WIDTH // 2
             if self.left_x + self.left_image.get_width() >= mid_point and self.right_x <= mid_point:
                 self.left_x = mid_point - self.left_image.get_width()
@@ -68,6 +75,7 @@ class TransitionManager:
         elif self.phase == 1:
             manage_data.saw_cache.clear()
             manage_data.text_cache.clear()
+            self.speed = self.init_speed
             manage_data.current_page = self.target_page  # Hold phase
             if pygame.time.get_ticks() - self.hold_time >= self.hold_duration:
                 # Change language if pending
@@ -109,12 +117,18 @@ class TransitionManager:
 
         elif self.phase == 2:  # Slide-out phase
             check_achievements()
+
+            if self.speed < 0.75:
+                self.speed = 0.75
+
+            self.speed *= self.acc
             self.left_x -= self.speed
             self.right_x += self.speed
-            
+
             if self.left_x <= -self.left_image.get_width() and self.right_x >= self.screen.get_width():
                 self.active = False
                 self.phase = 0
+                self.speed = self.init_speed
 
         # Draw both images
         self.screen.blit(self.left_image, (self.left_x, 0))
