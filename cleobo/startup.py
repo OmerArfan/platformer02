@@ -9,33 +9,43 @@ import traceback
 from random import random
 
 # Initializing Game and Engine Version
-manage_data.version = "1.4.1.0522"
-manage_data.kernel = "0.8.0.0068"
+manage_data.version = "1.4.1.0524"
+manage_data.kernel = "0.8.0.0069"
 print(f"Game version {manage_data.version} (Powered by Cleobo {manage_data.kernel})")
 
 # Random final message
 val = random()
-if val <= 0.05:
-    fin_message = "Cakebot is a robot, not a dessert."
-elif val <= 0.15:
-    fin_message = "Back in my day, Evil Robo chased robos out of his space..."
-elif val <= 0.25:
-    fin_message = "Green Robo might open her eyes before GTA VI guys!"
-elif val <= 0.35:
-    fin_message = "Loading over 450 days of questionable decisions..."
-elif val <= 0.45:
-    fin_message = "Does anyone even know what's under Iron Robo?"
-elif val <= 0.55:
-    fin_message = "If you cannot finish fast enough, just start speedrunning! Amazing right?"
-elif val <= 0.65:
-    fin_message = "Lil Robo was here! :D"
-elif val <= 0.75:
-    fin_message = "Teleporters are usually faster than walking."
-elif val <= 0.85:
-    fin_message = "Loading another adventure..."
+dec = random()
+if dec <= 0.3:
+    if val <= 0.05:
+        fin_message = "Cakebot is a robot, not a dessert."
+    elif val <= 0.15:
+        fin_message = "Back in my day, Evil Robo chased robos out of his space..."
+    elif val <= 0.25:
+        fin_message = "Green Robo did not open her eyes before GTA VI guys :("
+    elif val <= 0.35:
+        fin_message = "Loading over 600 days of questionable decisions..."
+    elif val <= 0.45:
+        fin_message = "Does anyone even know what's under Iron Robo?"
+    elif val <= 0.55:
+        fin_message = "If you cannot finish fast enough, just start speedrunning! Amazing right?"
+    elif val <= 0.65:
+        fin_message = "Lil Robo was here! :D"
+    elif val <= 0.75:
+        fin_message = "Teleporters are usually faster than walking."
+    elif val <= 0.85:
+        fin_message = "Loading another adventure..."
+    else:
+        fin_message = "Welcome to Roboquix!"
 else:
-    fin_message = "Welcome to Roboquix!"
-
+    if val < 0.3:
+        fin_message = "Log in between April 29 and May 13 for a sweet surprise..."
+    elif val < 0.5:
+        fin_message = "You lose 160 score for every second that passes when you complete a level."
+    elif val < 0.7:
+        fin_message = "Earn more XP by earning more stars and obtaining higher scores across all levels!"
+    else:
+        fin_message = "You can create an account in the settings menu so your progress can stay safe!"
 manage_data.now = datetime.now()
 
 # Path to sound folder
@@ -222,6 +232,8 @@ def init_other_assets():
             'cpoint_unused': ("ingame/flags/unused.png", None),
             'cpoint_active': ("ingame/flags/active.png", None),
             'cpoint_used': ("ingame/flags/used.png", None),
+            'coin': ("ingame/coin/normal_coin.png", (60, 60)),
+            'timed_coin': ("ingame/coin/timed_coin.png", (60, 60)),
             'strong': ("ingame/button/gravity_strong.png", None),
             'weak': ("ingame/button/gravity_weak.png", None),
             'speedster': ("ingame/button/speedster.png", None),
