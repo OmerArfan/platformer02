@@ -1,6 +1,6 @@
 import pygame
 from cleobo.data import manage_data
-
+from cleobo.levels.logic import env
 """
 The purpose of this levels submodule is to store different types of blocks in one file.
 If you do have an idea for a new block, do make sure to add it here without any hesitation, and hopefully, I will be able to check it out and test it.
@@ -140,9 +140,9 @@ def handle_key_blocks(screen, key_block_pairs, player):
             key_data = pair['key']
             kx, ky, kr = key_data['x'], key_data['y'], key_data['radius']
             k_color = tuple(key_data.get('color', (255, 255, 0)))
-
+            rects = pygame.FRect(kx - (manage_data.assets['coin'].get_width()//2), ky - (manage_data.assets['coin'].get_height()//2), manage_data.assets['coin'].get_width(), manage_data.assets['coin'].get_height())
             # Draw the key (Relative to camera!)
-            pygame.draw.circle(screen, k_color, (int(kx - player.camera_x), int(ky - player.camera_y)), int(kr))
+            env.draw_portal(screen, manage_data.assets["coin"], rects, player)
 
             # Collision check for key collection (Player hits the circle)
             key_rect = pygame.FRect(kx - kr, ky - kr, kr * 2, kr * 2)
@@ -196,7 +196,7 @@ def handle_key_blocks_timed(screen, key_block_pairs_timed, player):
 
         # Draw key and block only if not collected
         if not pair["collected"]:
-            pygame.draw.circle(screen, key_color, (int(key_x - player.camera_x), int(key_y - player.camera_y)), key_r)
+            env.draw_portal(screen, manage_data.assets["timed_coin"], key_rect, player)
             pygame.draw.rect(screen, (102, 51, 0), (block.x - player.camera_x, block.y - player.camera_y, block.width, block.height))
 
         # Reset after duration
