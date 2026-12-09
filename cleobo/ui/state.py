@@ -64,7 +64,6 @@ class TransitionManager:
             self.right_x -= self.speed
             
             # Check if they've met in the middle
-            print(self.speed)
             mid_point = manage_data.SCREEN_WIDTH // 2
             if self.left_x + self.left_image.get_width() >= mid_point and self.right_x <= mid_point:
                 self.left_x = mid_point - self.left_image.get_width()
