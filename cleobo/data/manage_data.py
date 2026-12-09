@@ -759,7 +759,10 @@ def fetch_cloud_data_by_id(target_id):
     CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQNm-8l1C38UGFt-lJT3ft5DARYZcjMwsWfVYGrtAqDy0bR8MQFcLJSRFqYYX7mbra_P2cWl1-i0WYW/pub?gid=1459647032&single=true&output=csv"
     try:
         # Short timeout so the loading screen doesn't hang if internet is slow
-        response = requests.get(CSV_URL, timeout=5)
+        response = requests.get(
+            CSV_URL,
+            timeout=(5, 8)
+        )
         if response.status_code == 200:
             f = StringIO(response.text)
             reader = csv.DictReader(f)
